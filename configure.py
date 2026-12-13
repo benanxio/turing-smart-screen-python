@@ -616,6 +616,14 @@ class TuringConfigWindow:
     def on_saverun_click(self):
         self.save_config_values()
 
+        # Local: si existe el servicio de usuario, reiniciarlo en vez de abrir otra instancia
+        if platform.system() == "Linux" and subprocess.run(
+                ["systemctl", "--user", "cat", "turing-screen.service"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+            subprocess.run(["systemctl", "--user", "restart", "turing-screen.service"])
+            self.window.destroy()
+            return
+
         try:
             # Load Python file with local python interpreter (useful for venvs)
             main_file = next(MAIN_DIRECTORY.glob("main.py"))

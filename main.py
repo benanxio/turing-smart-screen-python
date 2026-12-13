@@ -118,6 +118,14 @@ if __name__ == "__main__":
     def on_configure_tray(tray_icon, item):
         logger.info("Configure from tray icon")
 
+        # Local: bajo el servicio systemd, abrir la configuración fuera del servicio y no detener la pantalla
+        # ("Save and run" reinicia el servicio)
+        if platform.system() == "Linux" and os.environ.get("INVOCATION_ID"):
+            subprocess.Popen(["systemd-run", "--user", "--collect", "--quiet",
+                              "--working-directory=" + str(MAIN_DIRECTORY),
+                              sys.executable, str(MAIN_DIRECTORY / "configure.py")])
+            return
+
         try:
             # Load Python file with local python interpreter (useful for venvs)
             configure_file = next(MAIN_DIRECTORY.glob("configure.py"))
@@ -190,6 +198,11 @@ if __name__ == "__main__":
         # For platforms != macOS, display the tray icon now with non-blocking function
         if platform.system() != "Darwin":
             tray_icon.run_detached()
+            # Local: los backends GTK/AppIndicator necesitan un bucle GLib corriendo para mostrar el icono
+            if platform.system() == "Linux" and type(tray_icon).__module__ in ("pystray._appindicator", "pystray._gtk"):
+                import threading
+                from gi.repository import GLib
+                threading.Thread(target=GLib.MainLoop().run, daemon=True, name="tray-glib").start()
             logger.info("Tray icon has been displayed")
     except:
         tray_icon = None
