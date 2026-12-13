@@ -1,0 +1,285 @@
+---
+author: benanxio (OneDark Pro)
+display:
+  DISPLAY_SIZE: 3.5"
+  DISPLAY_ORIENTATION: portrait
+  DISPLAY_RGB_LED: 97, 175, 239
+static_images:
+  BACKGROUND:
+    PATH: background.png
+    X: 0
+    Y: 0
+    WIDTH: 320
+    HEIGHT: 480
+STATS:
+  DATE:
+    INTERVAL: 1
+    DAY:
+      TEXT:
+        SHOW: true
+        X: 8
+        Y: 10
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 150
+        HEIGHT: 20
+        FORMAT: EEE d MMM
+    HOUR:
+      TEXT:
+        SHOW: true
+        X: 312
+        Y: 10
+        FONT: jetbrains-mono/JetBrainsMono-Bold.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 97, 175, 239
+        BACKGROUND_COLOR: 40, 44, 52
+        FORMAT: HH:mm
+        ANCHOR: rt
+  CPU:
+    PERCENTAGE:
+      INTERVAL: 1
+      GRAPH:
+        SHOW: true
+        X: 62
+        Y: 73
+        WIDTH: 186
+        HEIGHT: 12
+        MIN_VALUE: 0
+        MAX_VALUE: 100
+        BAR_COLOR: 97, 175, 239
+        BAR_OUTLINE: false
+        BACKGROUND_COLOR: 33, 37, 43
+      TEXT:
+        SHOW: true
+        X: 256
+        Y: 71
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 56
+        HEIGHT: 20
+        SHOW_UNIT: true
+    TEMPERATURE:
+      INTERVAL: 2
+      TEXT:
+        SHOW: true
+        X: 62
+        Y: 94
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 90
+        HEIGHT: 20
+        SHOW_UNIT: true
+    FREQUENCY:
+      INTERVAL: 2
+      TEXT:
+        SHOW: true
+        X: 220
+        Y: 94
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 94
+        HEIGHT: 20
+        SHOW_UNIT: true
+    LOAD:
+      INTERVAL: 5
+      ONE:
+        TEXT:
+          SHOW: true
+          X: 68
+          Y: 117
+          FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+          FONT_SIZE: 16
+          FONT_COLOR: 171, 178, 191
+          BACKGROUND_COLOR: 40, 44, 52
+          WIDTH: 70
+          HEIGHT: 20
+          SHOW_UNIT: true
+      FIVE:
+        TEXT:
+          SHOW: true
+          X: 150
+          Y: 117
+          FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+          FONT_SIZE: 16
+          FONT_COLOR: 171, 178, 191
+          BACKGROUND_COLOR: 40, 44, 52
+          WIDTH: 70
+          HEIGHT: 20
+          SHOW_UNIT: true
+      FIFTEEN:
+        TEXT:
+          SHOW: true
+          X: 232
+          Y: 117
+          FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+          FONT_SIZE: 16
+          FONT_COLOR: 171, 178, 191
+          BACKGROUND_COLOR: 40, 44, 52
+          WIDTH: 70
+          HEIGHT: 20
+          SHOW_UNIT: true
+  GPU:
+    INTERVAL: 1
+    PERCENTAGE:
+      GRAPH:
+        SHOW: true
+        X: 62
+        Y: 180
+        WIDTH: 186
+        HEIGHT: 12
+        MIN_VALUE: 0
+        MAX_VALUE: 100
+        BAR_COLOR: 152, 195, 121
+        BAR_OUTLINE: false
+        BACKGROUND_COLOR: 33, 37, 43
+      TEXT:
+        SHOW: true
+        X: 256
+        Y: 178
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 56
+        HEIGHT: 20
+        SHOW_UNIT: true
+    MEMORY_USED:
+      TEXT:
+        SHOW: true
+        X: 62
+        Y: 201
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 80
+        HEIGHT: 20
+        SHOW_UNIT: true
+    MEMORY_TOTAL:
+      TEXT:
+        SHOW: true
+        X: 162
+        Y: 201
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 92, 99, 112
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 90
+        HEIGHT: 20
+        SHOW_UNIT: true
+    TEMPERATURE:
+      TEXT:
+        SHOW: true
+        X: 62
+        Y: 224
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 90
+        HEIGHT: 20
+        SHOW_UNIT: true
+    MEMORY_PERCENT:
+      TEXT:
+        SHOW: true
+        X: 220
+        Y: 224
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 94
+        HEIGHT: 20
+        SHOW_UNIT: true
+  MEMORY:
+    INTERVAL: 2
+    VIRTUAL:
+      GRAPH:
+        SHOW: true
+        X: 62
+        Y: 287
+        WIDTH: 186
+        HEIGHT: 12
+        MIN_VALUE: 0
+        MAX_VALUE: 100
+        BAR_COLOR: 198, 120, 221
+        BAR_OUTLINE: false
+        BACKGROUND_COLOR: 33, 37, 43
+      PERCENT_TEXT:
+        SHOW: true
+        X: 256
+        Y: 285
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 56
+        HEIGHT: 20
+        SHOW_UNIT: true
+      USED:
+        SHOW: true
+        X: 62
+        Y: 308
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 90
+        HEIGHT: 20
+        SHOW_UNIT: true
+      FREE:
+        SHOW: true
+        X: 220
+        Y: 308
+        FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 94
+        HEIGHT: 20
+        SHOW_UNIT: true
+    SWAP:
+      GRAPH:
+        SHOW: true
+        X: 62
+        Y: 333
+        WIDTH: 186
+        HEIGHT: 12
+        MIN_VALUE: 0
+        MAX_VALUE: 100
+        BAR_COLOR: 224, 108, 117
+        BAR_OUTLINE: false
+        BACKGROUND_COLOR: 33, 37, 43
+  NET:
+    INTERVAL: 1
+    ETH:
+      DOWNLOAD:
+        TEXT:
+          SHOW: true
+          X: 26
+          Y: 392
+          FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+          FONT_SIZE: 16
+          FONT_COLOR: 171, 178, 191
+          BACKGROUND_COLOR: 40, 44, 52
+          WIDTH: 136
+          HEIGHT: 20
+      UPLOAD:
+        TEXT:
+          SHOW: true
+          X: 184
+          Y: 392
+          FONT: jetbrains-mono/JetBrainsMono-Medium.ttf
+          FONT_SIZE: 16
+          FONT_COLOR: 171, 178, 191
+          BACKGROUND_COLOR: 40, 44, 52
+          WIDTH: 130
+          HEIGHT: 20

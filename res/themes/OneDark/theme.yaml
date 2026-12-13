@@ -1,0 +1,181 @@
+---
+author: "@Ebag333 (OneDark: benanxio)"
+
+display:
+  DISPLAY_ORIENTATION: portrait
+  DISPLAY_RGB_LED: 97, 175, 239
+
+static_images:
+  BACKGROUND:
+    PATH: background.png
+    X: 0
+    Y: 0
+    WIDTH: 320
+    HEIGHT: 480
+static_text:
+  TEXT_EXAMPLE:
+   TEXT: "> fedora_"
+   X: 20
+   Y: 400
+   FONT: geforce/GeForce-Bold.ttf
+   FONT_SIZE: 26
+   FONT_COLOR: 152, 195, 121
+   BACKGROUND_IMAGE: background.png
+STATS:
+  CPU:
+    PERCENTAGE:
+      INTERVAL: 1
+      GRAPH:
+        SHOW: True
+        X: 115
+        Y: 71
+        WIDTH: 178
+        HEIGHT: 13
+        MIN_VALUE: 0
+        MAX_VALUE: 100
+        BAR_COLOR: 97, 175, 239
+        BAR_OUTLINE: False
+        BACKGROUND_COLOR: 33, 37, 43
+    FREQUENCY:
+      INTERVAL: 5
+      TEXT:
+        SHOW: True
+        SHOW_UNIT: True
+        X: 100
+        Y: 88
+        FONT: roboto/Roboto-Bold.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+    LOAD:
+      INTERVAL: 5
+      ONE:
+        TEXT:
+          SHOW: True
+          SHOW_UNIT: True
+          X: 110
+          Y: 107
+          FONT: roboto/Roboto-Bold.ttf
+          FONT_SIZE: 16
+          FONT_COLOR: 171, 178, 191
+          BACKGROUND_COLOR: 40, 44, 52
+      FIVE:
+        TEXT:
+          SHOW: TRUE
+          SHOW_UNIT: True
+          X: 183
+          Y: 107
+          FONT: roboto/Roboto-Bold.ttf
+          FONT_SIZE: 16
+          FONT_COLOR: 171, 178, 191
+          BACKGROUND_COLOR: 40, 44, 52
+      FIFTEEN:
+        TEXT:
+          SHOW: TRUE
+          SHOW_UNIT: True
+          X: 262
+          Y: 107
+          FONT: roboto/Roboto-Bold.ttf
+          FONT_SIZE: 16
+          FONT_COLOR: 171, 178, 191
+          BACKGROUND_COLOR: 40, 44, 52
+  GPU:
+    INTERVAL: 1
+    PERCENTAGE:
+      GRAPH:
+        SHOW: True
+        X: 115
+        Y: 197
+        WIDTH: 178
+        HEIGHT: 13
+        MIN_VALUE: 0
+        MAX_VALUE: 100
+        BAR_COLOR: 152, 195, 121
+        BAR_OUTLINE: False
+        BACKGROUND_COLOR: 33, 37, 43
+    MEMORY:
+      GRAPH:
+        SHOW: True
+        X: 115
+        Y: 215
+        WIDTH: 178
+        HEIGHT: 13
+        MIN_VALUE: 0
+        MAX_VALUE: 100
+        BAR_COLOR: 152, 195, 121
+        BAR_OUTLINE: False
+        BACKGROUND_COLOR: 33, 37, 43
+    TEMPERATURE:
+      TEXT:
+        SHOW: TRUE
+        SHOW_UNIT: True
+        X: 115
+        Y: 232
+        FONT: roboto/Roboto-Bold.ttf
+        FONT_SIZE: 16
+        FONT_COLOR: 171, 178, 191
+        BACKGROUND_COLOR: 40, 44, 52
+  MEMORY:
+    INTERVAL: 5
+    SWAP:
+      GRAPH:
+        SHOW: True
+        X: 115
+        Y: 285
+        WIDTH: 178
+        HEIGHT: 13
+        MIN_VALUE: 0
+        MAX_VALUE: 100
+        BAR_COLOR: 198, 120, 221
+        BAR_OUTLINE: False
+        BACKGROUND_COLOR: 33, 37, 43
+    VIRTUAL:
+      GRAPH:
+        SHOW: True
+        X: 115
+        Y: 303
+        WIDTH: 178
+        HEIGHT: 13
+        MIN_VALUE: 0
+        MAX_VALUE: 100
+        BAR_COLOR: 198, 120, 221
+        BAR_OUTLINE: False
+        BACKGROUND_COLOR: 33, 37, 43
+  DISK:
+    INTERVAL: 10
+    USED:
+      GRAPH:
+        SHOW: True
+        X: 115
+        Y: 357
+        WIDTH: 178
+        HEIGHT: 13
+        MIN_VALUE: 0
+        MAX_VALUE: 100
+        BAR_COLOR: 229, 192, 123
+        BAR_OUTLINE: False
+        BACKGROUND_COLOR: 33, 37, 43
+  DATE:
+    INTERVAL: 1
+    DAY:
+      TEXT:
+        SHOW: True
+        X: 10
+        Y: 19
+        FONT: roboto/Roboto-Bold.ttf
+        FONT_SIZE: 15
+        FONT_COLOR: 92, 99, 112
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 130
+        ANCHOR: lt
+    HOUR:
+      TEXT:
+        SHOW: True
+        X: 178
+        Y: 13
+        FONT: roboto/Roboto-Bold.ttf
+        FONT_SIZE: 22
+        FONT_COLOR: 97, 175, 239
+        BACKGROUND_COLOR: 40, 44, 52
+        WIDTH: 136
+        ANCHOR: lt
