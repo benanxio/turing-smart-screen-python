@@ -23,9 +23,13 @@
 # See CustomDataExample theme for the theme implementation part
 
 import math
+import os
+import subprocess
 import platform
 from abc import ABC, abstractmethod
 from typing import List
+
+import psutil
 
 
 # Custom data classes must be implemented in this file, inherit the CustomDataSource and implement its 2 methods
@@ -98,4 +102,85 @@ class ExampleCustomTextOnlyData(CustomDataSource):
 
     def last_values(self) -> List[float]:
         # If a custom data class only has text values, it won't be possible to display line graph
+        pass
+
+
+# ---------- Sensores propios del tema OneDark Pro ----------
+class TopMemory(CustomDataSource):
+    """Programa que más RAM usa, sumando todos sus procesos."""
+
+    def as_numeric(self) -> float:
+        pass
+
+    def as_string(self) -> str:
+        totals = {}
+        for proc in psutil.process_iter(["name", "exe", "memory_info"]):
+            mem = proc.info["memory_info"]
+            if mem is None:
+                continue
+            name = os.path.basename(proc.info["exe"] or "")
+            if not name or name[0].isdigit():  # p. ej. ejecutables con nombre de versión
+                name = proc.info["name"] or "?"
+            # Sin la memoria compartida, para no contarla una vez por proceso
+            totals[name] = totals.get(name, 0) + mem.rss - mem.shared
+        if not totals:
+            return "-"
+        name = max(totals, key=totals.get)
+        return f"{name.removesuffix('-bin')[:14]} {totals[name] / 1024 ** 3:.1f} GB"
+
+    def last_values(self) -> List[float]:
+        pass
+
+
+class GpuPower(CustomDataSource):
+    """Vatios que consume la GPU NVIDIA."""
+
+    def as_numeric(self) -> float:
+        pass
+
+    def as_string(self) -> str:
+        try:
+            out = subprocess.run(["nvidia-smi", "--query-gpu=power.draw", "--format=csv,noheader,nounits"],
+                                 capture_output=True, text=True, timeout=3, check=True).stdout
+            return f"{float(out.split()[0]):>3.0f} W"
+        except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+            return "  - W"
+
+    def last_values(self) -> List[float]:
+        pass
+
+
+class VramGB(CustomDataSource):
+    """VRAM usada y total en GB."""
+
+    def as_numeric(self) -> float:
+        pass
+
+    def as_string(self) -> str:
+        try:
+            out = subprocess.run(["nvidia-smi", "--query-gpu=memory.used,memory.total",
+                                  "--format=csv,noheader,nounits"],
+                                 capture_output=True, text=True, timeout=3, check=True).stdout
+            used, total = (float(v) / 1024 for v in out.splitlines()[0].split(","))
+        except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+            return "  -"
+        # El espacio inicial alinea el número con las temperaturas
+        return f"{used:>4.1f} / {total:.0f} GB"
+
+    def last_values(self) -> List[float]:
+        pass
+
+
+class RamGB(CustomDataSource):
+    """RAM usada y total en GB."""
+
+    def as_numeric(self) -> float:
+        pass
+
+    def as_string(self) -> str:
+        mem = psutil.virtual_memory()
+        # El total se redondea hacia arriba: 31.1 GiB utilizables son 32 GB instalados
+        return f"{(mem.total - mem.available) / 1024 ** 3:>4.1f} / {math.ceil(mem.total / 1024 ** 3)} GB"
+
+    def last_values(self) -> List[float]:
         pass

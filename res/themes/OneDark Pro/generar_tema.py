@@ -25,6 +25,7 @@ GREEN = (152, 195, 121)
 BLUE = (97, 175, 239)
 PURPLE = (198, 120, 221)
 CYAN = (86, 182, 194)
+YELLOW = (229, 192, 123)
 # Colores de tu starship.toml
 SS_USER = (0xE6, 0x47, 0x47)
 SS_HOST = (0x3A, 0xB5, 0xD4)
@@ -44,7 +45,7 @@ PX = 256     # columna del porcentaje
 RX = 166     # columna derecha (etiquetas)
 RV = 220     # columna derecha (valores)
 ROW = 23     # distancia entre filas
-GAP = 10     # espacio arriba y abajo de cada separador
+GAP = 14     # espacio arriba y abajo de cada separador
 
 im = Image.new("RGB", (W, H), BG)
 d = ImageDraw.Draw(im)
@@ -61,8 +62,8 @@ def label(x, y, text, color=GUTTER, bold=False):
 
 
 def title(y, name, detail, color):
-    x = label(L, y, name + " ", color, bold=True)
-    label(x, y, detail, FG, bold=True)
+    label(L, y, name, color, bold=True)
+    label(VX + 10, y, detail, FG, bold=True)  # misma columna que los valores
 
 
 def sep(y_last_row, color):
@@ -91,8 +92,29 @@ def graph(y, color):
             "BAR_OUTLINE": False, "BACKGROUND_COLOR": rgb(BG_DARK)}
 
 
-# ---------- Encabezado: fecha y hora ----------
+# ---------- Terminal: prompt de Starship y comando ----------
 y = GAP
+# Línea 1: [usuario@host] <carpeta> ~
+# Los tres tramos comparten línea base para que no bailen de altura
+x, base = L, y + 13
+for part, color in (("[" + USER, SS_USER), ("@" + HOST, SS_HOST), ("] ", SS_WHITE)):
+    d.text((x, base), part, font=font_b, fill=color, anchor="ls")
+    x += d.textlength(part, font=font_b)
+# Icono de carpeta (Nerd Font en la terminal; aquí dibujado)
+fx, fy = x + 1, y + 3
+d.rectangle([fx, fy, fx + 5, fy + 2], fill=SS_DIR)
+d.rectangle([fx, fy + 2, fx + 12, fy + 11], fill=SS_DIR)
+# La virgulilla se centra con la carpeta (alineada arriba quedaba alta)
+_, t0, _, t1 = d.textbbox((0, 0), "~", font=font_b, anchor="ls")
+d.text((fx + 17, fy + 6 - (t0 + t1) / 2), "~", font=font_b, fill=SS_DIR, anchor="ls")
+# Línea 2: ➜ y cursor
+y2 = y + ROW
+x = label(L, y2, "➜ ", SS_DIR, bold=True)
+x = label(x, y2, "python ", FG)
+x = label(x, y2, "stats.py", CYAN, bold=True)
+y = sep(y2, GUTTER)
+
+# ---------- Encabezado: fecha y hora ----------
 stats["DATE"] = {"INTERVAL": 1,
                  "DAY": {"TEXT": text(L, y, FG, 150, FORMAT="EEE d MMM")},
                  "HOUR": {"TEXT": text(W - L, y, BLUE, 0, FORMAT="HH:mm", ANCHOR="rt", FONT=F_BOLD)}}
@@ -109,50 +131,38 @@ label(L, y, "Temp")
 label(RX, y, "Frec")
 cpu["TEMPERATURE"] = {"INTERVAL": 2, "TEXT": text(VX, y, FG, 90, SHOW_UNIT=True)}
 cpu["FREQUENCY"] = {"INTERVAL": 2, "TEXT": text(RV, y, FG, 94, SHOW_UNIT=True)}
-y += ROW
-label(L, y, "Carga")
-cpu["LOAD"] = {"INTERVAL": 5,
-               "ONE": {"TEXT": text(VX + 6, y, FG, 70, SHOW_UNIT=True)},
-               "FIVE": {"TEXT": text(VX + 88, y, FG, 70, SHOW_UNIT=True)},
-               "FIFTEEN": {"TEXT": text(VX + 170, y, FG, 70, SHOW_UNIT=True)}}
 stats["CPU"] = cpu
 y = sep(y, BLUE)
 
 # ---------- GPU (NVIDIA: verde) ----------
 title(y, "GPU", GPU_NAME, GREEN)
+gpu_power_y = y
 y += ROW
 label(L, y, "Uso")
 bar_bg(y)
 gpu = {"INTERVAL": 1, "PERCENTAGE": {"GRAPH": graph(y, GREEN), "TEXT": text(PX, y, FG, 56, SHOW_UNIT=True)}}
 y += ROW
 label(L, y, "VRAM")
-gpu["MEMORY_USED"] = {"TEXT": text(VX, y, FG, 80, SHOW_UNIT=True)}
-label(VX + 84, y, "/")
-gpu["MEMORY_TOTAL"] = {"TEXT": text(VX + 100, y, GUTTER, 90, SHOW_UNIT=True)}
+vram_y = y
+gpu["MEMORY_PERCENT"] = {"TEXT": text(PX, y, FG, 56, SHOW_UNIT=True)}
 y += ROW
 label(L, y, "Temp")
-label(RX, y, "VRAM")
 gpu["TEMPERATURE"] = {"TEXT": text(VX, y, FG, 90, SHOW_UNIT=True)}
-gpu["MEMORY_PERCENT"] = {"TEXT": text(RV, y, FG, 94, SHOW_UNIT=True)}
 stats["GPU"] = gpu
 y = sep(y, GREEN)
 
 # ---------- RAM (morado) ----------
-title(y, "RAM", RAM_TOTAL, PURPLE)
+title(y, "RAM", "", PURPLE)
+ram_y = y
+mem = {"INTERVAL": 2, "VIRTUAL": {}}
 y += ROW
 label(L, y, "Uso")
 bar_bg(y)
-mem = {"INTERVAL": 2,
-       "VIRTUAL": {"GRAPH": graph(y, PURPLE), "PERCENT_TEXT": text(PX, y, FG, 56, SHOW_UNIT=True)}}
+mem["VIRTUAL"]["GRAPH"] = graph(y, PURPLE)
+mem["VIRTUAL"]["PERCENT_TEXT"] = text(PX, y, FG, 56, SHOW_UNIT=True)
 y += ROW
-label(L, y, "Usada")
-mem["VIRTUAL"]["USED"] = text(VX, y, FG, 90, SHOW_UNIT=True)
-label(RX, y, "Libre")
-mem["VIRTUAL"]["FREE"] = text(RV, y, FG, 94, SHOW_UNIT=True)
-y += ROW
-label(L, y, "Swap")
-bar_bg(y)
-mem["SWAP"] = {"GRAPH": graph(y, RED)}
+label(L, y, "Top")
+custom = {"INTERVAL": 5, "TopMemory": {"TEXT": text(VX + 10, y, FG, 240)}}
 stats["MEMORY"] = mem
 y = sep(y, PURPLE)
 
@@ -164,24 +174,13 @@ label(RX, y, "↑", BLUE, bold=True)
 stats["NET"] = {"INTERVAL": 1,
                 "ETH": {"DOWNLOAD": {"TEXT": text(L + 18, y, FG, 136)},
                         "UPLOAD": {"TEXT": text(RX + 18, y, FG, 130)}}}
-y = sep(y, CYAN)
 
-# ---------- Pie: réplica del prompt de Starship ----------
-# Línea 1: [usuario@host] <carpeta> ~
-x = label(L, y, "[" + USER, SS_USER, bold=True)
-x = label(x, y, "@" + HOST, SS_HOST, bold=True)
-x = label(x, y, "] ", SS_WHITE, bold=True)
-# Icono de carpeta (Nerd Font en la terminal; aquí dibujado)
-fx, fy = x + 1, y + 3
-d.rectangle([fx, fy, fx + 5, fy + 2], fill=SS_DIR)
-d.rectangle([fx, fy + 2, fx + 12, fy + 11], fill=SS_DIR)
-x = label(fx + 17, y, "~", SS_DIR, bold=True)
-# Línea 2: ➜ y cursor
-y2 = y + ROW
-x = label(L, y2, "➜ ", SS_DIR, bold=True)
-label(x, y2, "▌", FG, bold=True)
+custom["GpuPower"] = {"TEXT": text(PX, gpu_power_y, GREEN, 56)}
+custom["VramGB"] = {"TEXT": text(VX, vram_y, FG, 150)}
+custom["RamGB"] = {"TEXT": text(VX, ram_y, FG, 170)}
+stats["CUSTOM"] = custom
 
-bottom = y2 + SIZE
+bottom = y + SIZE
 if bottom > H - 2:
     raise SystemExit("El diseño no cabe: termina en y=%d" % bottom)
 
